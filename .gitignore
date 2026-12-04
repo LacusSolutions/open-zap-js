@@ -1,0 +1,12 @@
+.DS_Store
+.vscode/
+build/
+dist/
+node_modules/
+tmp/
+
+**/*.log
+**/*.tmp
+
+# Test coverage output
+test/__coverage__/
