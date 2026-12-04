@@ -1,6 +1,6 @@
 {
   "name": "wa-url",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency utility to build WhatsApp URLs and deep links (wa.me, business links, and more).",
   "license": "MIT",
   "author": {
