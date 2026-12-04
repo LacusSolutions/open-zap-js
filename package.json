@@ -61,7 +61,9 @@
     "prepack": "npm run build",
     "type-check": "tsc --noEmit",
     "lint": "eslint",
-    "lint:fix": "bun run lint --fix"
+    "lint:fix": "bun run lint --fix",
+    "test": "bun test --coverage --coverage-reporter=lcov --coverage-dir=tests/__coverage__",
+    "test:ci": "bun test"
   },
   "devDependencies": {
     "@babel/preset-env": "^8.1.5",

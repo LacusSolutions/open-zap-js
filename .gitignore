@@ -9,4 +9,4 @@ tmp/
 **/*.tmp
 
 # Test coverage output
-test/__coverage__/
+tests/__coverage__/
