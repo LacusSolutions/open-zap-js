@@ -1,4 +1,6 @@
-# wa-url
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5e9ccc15-52d8-4865-b235-e9aba45e606c" alt="wa-url banner" />
+</p>
 
 ![NPM Latest Version](https://img.shields.io/npm/v/wa-url)
 ![Bundle Size](https://img.shields.io/bundlephobia/min/wa-url?label=bundle%20size)
