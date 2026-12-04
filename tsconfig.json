@@ -17,12 +17,7 @@
     "resolveJsonModule": true,
     "removeComments": false,
     "skipLibCheck": true,
-    "types": [
-      "bun"
-    ]
+    "types": ["bun"]
   },
-  "include": [
-    "src/",
-    "test/"
-  ]
+  "include": ["src/", "test/"]
 }
