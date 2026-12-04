@@ -2,7 +2,6 @@ import babelPlugin from '@rollup/plugin-babel';
 import nodeResolvePlugin from '@rollup/plugin-node-resolve';
 import terserPlugin from '@rollup/plugin-terser';
 import typeScriptPlugin from '@rollup/plugin-typescript';
-import { FixDtsDefaultCjsExportsPlugin as fixDtsDefaultCjsExportsPlugin } from 'fix-dts-default-cjs-exports/rollup';
 import { defineConfig } from 'rollup';
 import deletePlugin from 'rollup-plugin-delete';
 import declarationsPlugin from 'rollup-plugin-dts';
@@ -91,7 +90,7 @@ export default defineConfig([
       file: 'dist/index.cjs',
       format: 'cjs',
       sourcemap: 'inline',
-      exports: 'default',
+      exports: 'named',
       banner,
     },
     plugins: [typeScriptPlugin()],
@@ -104,7 +103,7 @@ export default defineConfig([
       format: 'es',
       banner,
     },
-    plugins: [declarationsPlugin(), fixDtsDefaultCjsExportsPlugin()],
+    plugins: [declarationsPlugin()],
   },
 
   // ES Module
