@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/5e9ccc15-52d8-4865-b235-e9aba45e606c" alt="wa-url banner" />
+  <img src="https://github.com/user-attachments/assets/5d3cc986-a158-4737-a58f-c11072c6e005" alt="open-zap banner" />
 </p>
 
-![NPM Latest Version](https://img.shields.io/npm/v/wa-url)
-![Bundle Size](https://img.shields.io/bundlephobia/min/wa-url?label=bundle%20size)
-![Downloads Count](https://img.shields.io/npm/dm/wa-url.svg)
-![Test Status](https://img.shields.io/github/actions/workflow/status/LacusSolutions/wa-url-js/release.yml?label=ci/cd)
-![Last Update Date](https://img.shields.io/github/last-commit/LacusSolutions/wa-url-js)
-![Project License](https://img.shields.io/github/license/LacusSolutions/wa-url-js)
+![NPM Latest Version](https://img.shields.io/npm/v/open-zap)
+![Bundle Size](https://img.shields.io/bundlephobia/min/open-zap?label=bundle%20size)
+![Downloads Count](https://img.shields.io/npm/dm/open-zap.svg)
+![Test Status](https://img.shields.io/github/actions/workflow/status/LacusSolutions/open-zap-js/release.yml?label=ci/cd)
+![Last Update Date](https://img.shields.io/github/last-commit/LacusSolutions/open-zap-js)
+![Project License](https://img.shields.io/github/license/LacusSolutions/open-zap-js)
 
 Zero-dependency JavaScript/TypeScript utility to build WhatsApp URLs and deep links — click-to-chat links (`wa.me`), tracked business links, click-to-call links, contact-picker shares, app deep links, and WhatsApp Web links.
 
@@ -21,10 +21,10 @@ Zero-dependency JavaScript/TypeScript utility to build WhatsApp URLs and deep li
 
 ```bash
 # using NPM
-$ npm install --save wa-url
+$ npm install --save open-zap
 
 # using Bun
-$ bun add wa-url
+$ bun add open-zap
 ```
 
 ## Import
@@ -33,22 +33,22 @@ The package exposes named exports only, so bundlers can tree-shake the builders 
 
 ```js
 // ES Modules
-import { call, textMessage } from 'wa-url';
+import { call, textMessage } from 'open-zap';
 
 // Common JS
-const { call, textMessage } = require('wa-url');
+const { call, textMessage } = require('open-zap');
 ```
 
 or import it through your HTML file, using CDN:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/wa-url@latest/dist/wa-url.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/open-zap@latest/dist/open-zap.min.js"></script>
 ```
 
-The UMD build exposes a global `waUrl` object:
+The UMD build exposes a global `openZap` object:
 
 ```js
-waUrl.textMessage({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
+openZap.textMessage({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
 ```
 
 ## Usage
@@ -67,7 +67,7 @@ All builders are pure functions that accept a single options object and return a
 ### Standard message
 
 ```js
-import { textMessage } from 'wa-url';
+import { textMessage } from 'open-zap';
 
 textMessage({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
 // 'https://wa.me/5511999999999?text=Hello%20world'
@@ -79,7 +79,7 @@ textMessage({ phone: 5511999999999 });
 ### Tracked link (UTM)
 
 ```js
-import { tracked } from 'wa-url';
+import { tracked } from 'open-zap';
 
 tracked({
   phone: '+55 (11) 99999-9999',
@@ -102,7 +102,7 @@ UTM parameters are always serialized in the fixed order `utm_source`, `utm_mediu
 ### Click-to-call
 
 ```js
-import { call } from 'wa-url';
+import { call } from 'open-zap';
 
 call({ phone: '+55 (11) 99999-9999' });
 // 'https://wa.me/call/5511999999999'
@@ -116,7 +116,7 @@ call({ phone: '+55 (11) 99999-9999', bizPayload: 'homepage' });
 ### Share (contact picker)
 
 ```js
-import { share } from 'wa-url';
+import { share } from 'open-zap';
 
 share({ text: 'Check this out' });
 // 'https://wa.me/?text=Check%20this%20out'
@@ -127,7 +127,7 @@ share({ text: 'Check this out' });
 ### Deep link
 
 ```js
-import { deepLink } from 'wa-url';
+import { deepLink } from 'open-zap';
 
 deepLink({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
 // 'whatsapp://send?phone=5511999999999&text=Hello%20world'
@@ -138,7 +138,7 @@ deepLink({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
 ### WhatsApp Web
 
 ```js
-import { web } from 'wa-url';
+import { web } from 'open-zap';
 
 web({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
 // 'https://web.whatsapp.com/send?phone=5511999999999&text=Hello%20world'
@@ -151,7 +151,7 @@ web({ phone: '+55 (11) 99999-9999', text: 'Hello world' });
 Every builder normalizes `phone` before it appears in the URL. Strings may include a leading `+` or `00` international prefix, spaces, parentheses and hyphens; positive integers are also accepted. The country code is required.
 
 ```js
-import { isValidPhone, normalizePhone } from 'wa-url';
+import { isValidPhone, normalizePhone } from 'open-zap';
 
 normalizePhone('+55 (11) 99999-9999'); // '5511999999999'
 normalizePhone('0055 11 99999-9999'); // '5511999999999'
@@ -180,13 +180,13 @@ A phone number is rejected when it:
 
 ## Error handling
 
-Invalid input throws errors whose messages start with `wa-url:`:
+Invalid input throws errors whose messages start with `open-zap:`:
 
 ```js
 try {
   textMessage({ phone: '011 99999-9999' });
 } catch (error) {
-  // RangeError: wa-url: phone must include a country code and not start with zero
+  // RangeError: open-zap: phone must include a country code and not start with zero
 }
 ```
 
@@ -207,5 +207,5 @@ import {
   type UtmParams,
   type WebOptions,
   textMessage,
-} from 'wa-url';
+} from 'open-zap';
 ```

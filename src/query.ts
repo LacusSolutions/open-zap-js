@@ -15,7 +15,7 @@ export function encodeQueryValue(value: string): string {
   try {
     return encodeURIComponent(value);
   } catch {
-    throw new RangeError('wa-url: value contains invalid Unicode');
+    throw new RangeError('open-zap: value contains invalid Unicode');
   }
 }
 
@@ -25,7 +25,7 @@ export function normalizeText(value: unknown): string | undefined {
   }
 
   if (typeof value !== 'string') {
-    throw new TypeError('wa-url: text must be a string');
+    throw new TypeError('open-zap: text must be a string');
   }
 
   if (value.trim() === '') {
@@ -41,7 +41,7 @@ export function normalizeOptionalString(value: unknown, field: string): string |
   }
 
   if (typeof value !== 'string') {
-    throw new TypeError(`wa-url: ${field} must be a string`);
+    throw new TypeError(`open-zap: ${field} must be a string`);
   }
 
   const trimmed = value.trim();
@@ -55,7 +55,7 @@ export function normalizeUtm(utm: unknown): QueryEntry[] {
   }
 
   if (typeof utm !== 'object' || Array.isArray(utm)) {
-    throw new TypeError('wa-url: utm must be an object');
+    throw new TypeError('open-zap: utm must be an object');
   }
 
   const utmParams = utm as UtmParams;

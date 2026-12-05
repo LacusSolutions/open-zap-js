@@ -8,11 +8,11 @@ import declarationsPlugin from 'rollup-plugin-dts';
 
 import packageMeta from './package.json' with { type: 'json' };
 
-const bannerTitle = 'Lacus Solutions :: wa-url';
+const bannerTitle = 'Lacus Solutions :: open-zap';
 const creationYear = 2026;
 const entryPoint = 'src/index.ts';
-const umdDistFileName = 'wa-url';
-const umdGlobalName = 'waUrl';
+const umdDistFileName = 'open-zap';
+const umdGlobalName = 'openZap';
 
 const { author, license, version, ...packageMetaRest } = packageMeta;
 

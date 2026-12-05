@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "wa-url",
+      "name": "open-zap",
       "devDependencies": {
         "@babel/preset-env": "^8.1.5",
         "@commitlint/cli": "^21.3.0",

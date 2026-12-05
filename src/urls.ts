@@ -22,7 +22,7 @@ const WEB_WHATSAPP_SEND_BASE = 'https://web.whatsapp.com/send';
 
 function assertOptions(options: unknown): void {
   if (options === null || typeof options !== 'object' || Array.isArray(options)) {
-    throw new TypeError('wa-url: options must be an object');
+    throw new TypeError('open-zap: options must be an object');
   }
 }
 
@@ -122,7 +122,7 @@ export function share(options: ShareOptions): string {
   const text = normalizeText(options.text);
 
   if (text === undefined) {
-    throw new RangeError('wa-url: share requires a non-empty text');
+    throw new RangeError('open-zap: share requires a non-empty text');
   }
 
   return `${WA_ME_BASE}${buildQuery([['text', text]])}`;

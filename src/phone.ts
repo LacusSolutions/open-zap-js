@@ -26,24 +26,24 @@ export function normalizePhone(phone: PhoneInput): string {
 
   if (typeof phone === 'number') {
     if (!isFinite(phone) || phone % 1 !== 0 || phone <= 0) {
-      throw new RangeError('wa-url: phone must be a positive integer');
+      throw new RangeError('open-zap: phone must be a positive integer');
     }
 
     value = String(phone);
   } else if (typeof phone === 'string') {
     value = phone;
   } else {
-    throw new TypeError('wa-url: phone must be a string or number');
+    throw new TypeError('open-zap: phone must be a string or number');
   }
 
   value = value.trim();
 
   if (!value) {
-    throw new RangeError('wa-url: phone must not be empty');
+    throw new RangeError('open-zap: phone must not be empty');
   }
 
   if (value.charAt(0) === '-') {
-    throw new RangeError('wa-url: phone must be a positive integer');
+    throw new RangeError('open-zap: phone must be a positive integer');
   }
 
   if (value.charAt(0) === '+') {
@@ -55,15 +55,17 @@ export function normalizePhone(phone: PhoneInput): string {
   value = value.replace(PHONE_FORMATTING, '');
 
   if (!PHONE_DIGITS.test(value)) {
-    throw new RangeError('wa-url: phone may contain only digits, spaces, parentheses and hyphens');
+    throw new RangeError(
+      'open-zap: phone may contain only digits, spaces, parentheses and hyphens',
+    );
   }
 
   if (value.length < MIN_PHONE_LENGTH || value.length > MAX_PHONE_LENGTH) {
-    throw new RangeError('wa-url: phone must contain 7 to 15 digits');
+    throw new RangeError('open-zap: phone must contain 7 to 15 digits');
   }
 
   if (value.charAt(0) === '0') {
-    throw new RangeError('wa-url: phone must include a country code and not start with zero');
+    throw new RangeError('open-zap: phone must include a country code and not start with zero');
   }
 
   return value;

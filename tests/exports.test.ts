@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import * as waUrl from '../src';
+import * as openZap from '../src';
 
 const PUBLIC_FUNCTIONS = [
   'call',
@@ -16,15 +16,15 @@ const PUBLIC_FUNCTIONS = [
 describe('public exports', () => {
   it('exposes every public function', () => {
     PUBLIC_FUNCTIONS.forEach((name) => {
-      expect(typeof (waUrl as Record<string, unknown>)[name]).toBe('function');
+      expect(typeof (openZap as Record<string, unknown>)[name]).toBe('function');
     });
   });
 
   it('does not expose a default export', () => {
-    expect('default' in waUrl).toBe(false);
+    expect('default' in openZap).toBe(false);
   });
 
   it('exports exactly the public API', () => {
-    expect(Object.keys(waUrl).sort()).toEqual(PUBLIC_FUNCTIONS);
+    expect(Object.keys(openZap).sort()).toEqual(PUBLIC_FUNCTIONS);
   });
 });

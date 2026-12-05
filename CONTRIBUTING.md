@@ -1,4 +1,4 @@
-# Contributing to `wa-url`
+# Contributing to `open-zap`
 
 Thank you for your interest in improving this project! This document explains how to set up the project, the conventions we follow, and how to get your changes merged.
 
@@ -49,8 +49,8 @@ The project is managed by **Bun**. Use `bun install`, `bun run <script>`, and `b
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/wa-url-js.git
-cd wa-url-js
+git clone https://github.com/YOUR_USERNAME/open-zap-js.git
+cd open-zap-js
 
 # Install dependencies
 bun install
@@ -90,7 +90,7 @@ A **pre-push** hook runs `bun run type-check` and `bun run test`. If a push is r
 ## Project Structure
 
 ```text
-wa-url/
+open-zap/
 ├── .github/workflows/     # CI and release workflows
 ├── .husky/                # Git hooks (pre-commit, commit-msg, pre-push)
 ├── src/
@@ -225,7 +225,7 @@ describe('textMessage', () => {
 
 - Functions are pure: the same options always produce the same URL.
 - Accept a single options object; keep required fields required and optional fields optional.
-- Validate input and throw `TypeError` (wrong type) or `RangeError` (invalid value), with messages prefixed by `wa-url:`.
+- Validate input and throw `TypeError` (wrong type) or `RangeError` (invalid value), with messages prefixed by `open-zap:`.
 - Keep query parameters in a deterministic order so snapshots and cached links stay stable.
 - Export named symbols only; there is intentionally no default export.
 
@@ -312,7 +312,7 @@ Please include:
 - **Description** — what is wrong and where.
 - **Reproduction** — a minimal code snippet calling the affected builder.
 - **Expected behavior** and **actual behavior**, including the generated URL.
-- **Environment** — `wa-url` version, Bun/Node version, OS, and (for call links) WhatsApp client.
+- **Environment** — `open-zap` version, Bun/Node version, OS, and (for call links) WhatsApp client.
 - **Additional context** — screenshots, link to a failing CI run, etc.
 
 ### Bug report template
@@ -325,7 +325,7 @@ A clear description of the problem.
 **To reproduce**
 
 ```typescript
-import { textMessage } from 'wa-url';
+import { textMessage } from 'open-zap';
 
 const result = textMessage({ phone: '...', text: '...' });
 
@@ -338,7 +338,7 @@ What you expected to happen, including the exact URL.
 
 **Environment**
 
-- `wa-url` version:
+- `open-zap` version:
 - Bun/Node version:
 - OS:
 - WhatsApp client (app, Web, Desktop):
@@ -357,8 +357,8 @@ Feature requests that propose unsupported or undocumented WhatsApp URL formats m
 
 ## License
 
-By contributing to `wa-url`, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing to `open-zap`, you agree that your contributions will be licensed under the [MIT License](LICENSE).
 
 ---
 
-Thank you for contributing to `wa-url`!
+Thank you for contributing to `open-zap`!

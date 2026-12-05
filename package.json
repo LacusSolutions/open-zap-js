@@ -1,6 +1,6 @@
 {
-  "name": "wa-url",
-  "version": "1.0.0",
+  "name": "open-zap",
+  "version": "0.0.0",
   "description": "Zero-dependency utility to build WhatsApp URLs and deep links (wa.me, business links, and more).",
   "license": "MIT",
   "author": {
@@ -21,12 +21,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LacusSolutions/wa-url-js.git"
+    "url": "git+https://github.com/LacusSolutions/open-zap-js.git"
   },
   "bugs": {
-    "url": "https://github.com/LacusSolutions/wa-url-js/issues"
+    "url": "https://github.com/LacusSolutions/open-zap-js/issues"
   },
-  "homepage": "https://github.com/LacusSolutions/wa-url-js#readme",
+  "homepage": "https://github.com/LacusSolutions/open-zap-js#readme",
   "files": [
     "dist/**/*",
     "README.md",
