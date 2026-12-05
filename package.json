@@ -1,6 +1,6 @@
 {
   "name": "open-zap",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Zero-dependency utility to build WhatsApp URLs and deep links (wa.me, business links, and more).",
   "license": "MIT",
   "author": {
