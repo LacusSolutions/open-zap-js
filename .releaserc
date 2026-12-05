@@ -68,13 +68,7 @@
       }
     ],
     "@semantic-release/npm",
-    [
-      "@semantic-release/git",
-      {
-        "assets": "package.json",
-        "message": "chore: deploy ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
-      }
-    ],
+    "./scripts/release-commit.mjs",
     "@semantic-release/github"
   ]
 }
