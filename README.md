@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/5d3cc986-a158-4737-a58f-c11072c6e005" alt="open-zap banner" />
+  <img src="https://openzap.lacus.solutions/npm-banner.png" alt="open-zap banner" />
 </p>
 
 ![NPM Latest Version](https://img.shields.io/npm/v/open-zap)
